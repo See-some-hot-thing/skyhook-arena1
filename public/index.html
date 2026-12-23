@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Skyhook Arena</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="joinPanel" class="panel">
+    <h1>SKYHOOK <span>ARENA</span></h1>
+    <p>3D Online Multiplayer · 1v1 / 1v2</p>
+    <input id="playerName" maxlength="16" placeholder="Player name" value="Player">
+    <input id="roomCode" maxlength="24" placeholder="Room code" value="arena-1">
+    <div class="row">
+      <button id="redTeam" class="red-btn">Join Red</button>
+      <button id="blueTeam" class="blue-btn">Join Blue</button>
+    </div>
+    <small>Up to 3 players per room (1v1 or 1v2). Share the room code to play together.</small>
+    <p id="joinError"></p>
+  </div>
+
+  <div id="hud" class="hidden">
+    <div id="topbar">
+      <b>SKYHOOK</b>
+      <span id="status">Connecting…</span>
+      <div class="top-actions">
+        <button id="fullscreenBtn" title="Fullscreen & Rotate">⛶</button>
+        <button id="settingsBtn">⚙ Controls</button>
+      </div>
+    </div>
+
+    <div id="scoreboard"></div>
+    <div id="crosshair">+</div>
+    <div id="health">HP 100</div>
+    <div id="editBanner" class="hidden">Drag any button to move it, then tap Done</div>
+
+    <div id="mobileControls">
+      <div id="stick"><div id="knob"></div></div>
+      <button class="ctl" id="jumpBtn">JUMP</button>
+      <button class="ctl" id="slideBtn">SLIDE</button>
+      <button class="ctl" id="hookBtn">HOOK</button>
+      <button class="fire" id="fireLeft">FIRE</button>
+      <button class="fire hidden" id="fireRight">FIRE</button>
+    </div>
+  </div>
+
+  <div id="settings" class="panel hidden">
+    <h2>Controls & Settings</h2>
+    <label>Look sensitivity <span id="sensVal">1.0</span>
+      <input id="sensitivity" type="range" min="0.3" max="3" step="0.1" value="1">
+    </label>
+    <label class="check-row">
+      <input id="rightFireToggle" type="checkbox"> Show right fire button
+    </label>
+    <div class="row">
+      <button id="editLayoutBtn">Move Buttons</button>
+      <button id="resetControls" class="secondary">Reset Layout</button>
+    </div>
+    <button id="closeSettings">Done</button>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
