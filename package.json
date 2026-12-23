@@ -1,0 +1,9 @@
+{
+  "name": "skyhook-arena",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small 3D arcade multiplayer browser game prototype",
+  "main": "server.js",
+  "scripts": {"start": "node server.js"},
+  "dependencies": {"express": "^4.21.2", "socket.io": "^4.8.1"}
+}
